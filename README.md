@@ -1,8 +1,12 @@
 # Catan BGA Analyzer
 
-An unofficial Chrome extension that reads the visible Classic Catan board on
+An unofficial browser extension that reads the visible Classic Catan board on
 Board Game Arena (BGA) and opens settlement and opening-pair analysis on
 [catan.soft2u.ro](https://catan.soft2u.ro/catan-board-analyzer).
+
+The same source builds packages for Chrome, Firefox desktop 140 or newer,
+and Microsoft Edge. Firefox uses a generated browser-specific manifest;
+Chrome and Edge use the shared Chromium runtime.
 
 The extension leaves the BGA board and game state unchanged. It does not place
 pieces, change resources or numbers, make moves, or automate play. It adds its
@@ -74,9 +78,11 @@ website analytics are controlled by the consent banner on
 
 ## Install from GitHub
 
-Chrome Web Store installation is not available unless a separately published
-store listing is provided. GitHub users install this source as an unpacked
-extension:
+These instructions are for development and manual installations from source.
+Store installations and their automatic updates are managed separately by
+each browser's store.
+
+### Chrome
 
 1. Download the repository with **Code → Download ZIP**, then extract it to a
    permanent folder. Alternatively, clone it with Git:
@@ -95,11 +101,45 @@ extension:
 Chrome displays a developer-mode warning for manually installed extensions.
 That is expected for unpacked GitHub installations.
 
+### Firefox desktop
+
+Build the Firefox package from the repository root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser Firefox
+```
+
+Extract `dist/catan-bga-analyzer-firefox-v0.2.2.zip` into a separate folder.
+In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, choose
+**Load Temporary Add-on**, and select that folder's `manifest.json`. Refresh
+open BGA tabs. Load the generated Firefox manifest; the repository root
+manifest is the Chromium version.
+
+This temporary installation lasts until Firefox restarts. Normal distribution
+requires Mozilla signing. See the [Firefox guide](store/firefox/README.md) for
+testing and AMO submission, and Mozilla's
+[temporary installation documentation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
+
+### Microsoft Edge
+
+Build with `-Browser Edge`, then extract
+`dist/catan-bga-analyzer-edge-v0.2.2.zip`. Open `edge://extensions/`, enable
+**Developer mode**, choose **Load unpacked**, and select the extracted folder
+containing `manifest.json`. Refresh open BGA tabs.
+
+The [Edge guide](store/edge/README.md) covers testing and Partner Center
+submission. Microsoft's
+[sideloading instructions](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading)
+describe local installation and reloading.
+
 ### Updating a GitHub installation
 
-1. Replace the local files with the new release, or run `git pull`.
-2. Open `chrome://extensions/`.
-3. Press **Reload** on the Catan BGA Analyzer card.
+1. Replace the local files with the new release, or run `git pull`. Rebuild and
+   extract the appropriate package when using a generated package installation.
+2. Open `chrome://extensions/`, `edge://extensions/`, or Firefox's
+   `about:debugging#/runtime/this-firefox`.
+3. Press **Reload** on the Catan BGA Analyzer card. Reload a temporary Firefox
+   add-on with **Load Temporary Add-on** if Firefox has restarted.
 4. Refresh open BGA pages.
 
 Unpacked extensions do not update automatically.
@@ -136,6 +176,11 @@ easier to compare with the source board, while number tokens remain readable.
 
 The extension does not request the broad `tabs`, browsing-history, cookies,
 storage, downloads, or `<all_urls>` permissions.
+
+The Firefox package also declares `websiteContent` and `browsingActivity`
+for the browser's built-in data consent. These describe the board and source
+table information sent to the analyzer; they do not grant additional access
+to browsing history. See the [Firefox data declarations](store/firefox/README.md#data-declarations).
 
 ## How the import works
 
@@ -191,7 +236,7 @@ Catan page and refresh after installing or reloading the extension.
 
 Requirements:
 
-- Google Chrome or another Chromium browser with Manifest V3 support;
+- Google Chrome, Microsoft Edge, or Firefox desktop 140 or newer;
 - Node.js 20 or newer for the tests;
 - PowerShell 5.1 or newer to build the release archive.
 
@@ -207,29 +252,47 @@ node --check popup.js
 node --check import.js
 node --test background.test.js content.test.js import.test.js
 node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+powershell -ExecutionPolicy Bypass -File .\scripts\package.test.ps1
 ```
 
-Build a deterministic release archive:
+Build a deterministic archive for the target browser:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser Firefox
+powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser Edge
+powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser All
 ```
 
-The archive is written to `dist\catan-bga-analyzer-v<version>.zip`. It contains
-only runtime extension files. Load the source directory, not the ZIP, when
-developing locally.
+On macOS or Linux with PowerShell 7 installed, use
+`pwsh -File ./scripts/package.ps1 -Browser Firefox` (or `Edge` / `All`).
+Omitting `-Browser` retains the existing Chrome build behavior.
+
+| Target | Archive |
+| --- | --- |
+| `Chrome` (default) | `dist/catan-bga-analyzer-v<version>.zip` |
+| `Firefox` | `dist/catan-bga-analyzer-firefox-v<version>.zip` |
+| `Edge` | `dist/catan-bga-analyzer-edge-v<version>.zip` |
+
+Each ZIP contains only the runtime files and icons, with `manifest.json` at
+its root. Firefox replaces the service worker declaration with
+`background.scripts` and adds its stable add-on ID, minimum version, and data
+declarations from `manifests/firefox.json`. The shared source manifest stays
+unchanged. Extract the browser's ZIP to test exactly what will be submitted.
 
 ## Repository layout
 
 | File | Purpose |
 | --- | --- |
 | `manifest.json` | Manifest V3 metadata, permissions, hosts, and CSP. |
+| `manifests/firefox.json` | Firefox manifest overrides applied during packaging. |
 | `background.js` | Cross-frame MAIN-world extraction and tab creation. |
 | `content.js` | UI, normalization, payload minimization, and messaging. |
 | `popup.html`, `popup.js` | Toolbar popup and user-triggered analysis. |
 | `import.html`, `import.js` | Credential-free HTTPS POST handoff. |
 | `*.test.js` | Focused extraction, minimization, and handoff tests. |
-| `scripts/package.ps1` | Release ZIP builder. |
+| `scripts/package.ps1` | Chrome, Firefox, and Edge release ZIP builder. |
+| `scripts/package.test.ps1` | ZIP contents, browser manifests, and repeatable-build checks. |
+| `store/firefox/`, `store/edge/` | Browser-specific installation and publication guides. |
 
 ## Backend contract
 
@@ -275,30 +338,35 @@ player IDs, replay archive numbers, or timestamps.
 
 ## Publishing a release
 
-Version **0.2.2** includes the store preparation materials in [store/](store/).
-They are submission drafts, not evidence of publication or approval:
+Version **0.2.2** includes the shared listing and Chrome preparation materials
+in [store/](store/), plus guides for the additional browsers:
 
+- [Firefox: test and publish on AMO](store/firefox/README.md)
+- [Edge: test and publish through Partner Center](store/edge/README.md)
 - [English listing](store/listing-en.md)
 - [Privacy and permission declarations](store/privacy-declarations.md)
 - [Reviewer instructions](store/reviewer-instructions.md)
 - [Submission checklist](store/submission-checklist.md)
 
-Use the checklist to verify the exact ZIP, current privacy URL, real screenshots,
-publisher details, and consent behavior before submitting. Store approval is
-decided by Google. This project does not claim approval or affiliation from BGA.
+Use the matching browser guide to verify the exact ZIP, current privacy URL,
+screenshots, publisher details, and behavior before submitting. The existing
+Chrome preparation checklist records its own version-specific work; it does
+not establish Firefox or Edge testing or approval. This project does not claim
+approval or affiliation from BGA.
 
 1. Update `version` in `manifest.json`.
 2. Add the release notes to [CHANGELOG.md](CHANGELOG.md).
 3. Run all validation commands.
-4. Build the ZIP with `scripts/package.ps1`.
-5. Inspect the ZIP and load its extracted contents in Chrome for a final test.
+4. Build the browser ZIPs with `scripts/package.ps1 -Browser All`.
+5. Inspect and load each browser's package for a final test in that browser.
 6. Create a signed Git tag such as `v0.2.2`.
-7. Create a GitHub Release and attach the generated ZIP.
+7. Create a GitHub Release and attach the generated ZIPs.
 
-GitHub releases remain manual/unpacked installations. A Chrome Web Store
-listing is needed for normal one-click installation and automatic updates.
-Review the store's current privacy, permission, single-purpose, and developer
-identity requirements before submitting.
+Building a ZIP does not submit it to a store or sign the Firefox add-on.
+Submit each target through its own store account; retain the Firefox add-on ID
+after its first submission. Browser-store listings provide normal installation
+and updates. GitHub ZIPs are development packages, including temporary
+installation in Firefox until a Mozilla-signed version is available.
 
 ## Contributing and security
 

@@ -32,3 +32,39 @@ jobs:
 
       - name: Validate manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+
+  package:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            shell: pwsh
+          - os: windows-latest
+            shell: powershell
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Test browser packages
+        shell: ${{ matrix.shell }}
+        run: ./scripts/package.test.ps1
+
+      - name: Set up Node.js for Firefox validation
+        if: runner.os == 'Linux'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Build and lint the Firefox package
+        if: runner.os == 'Linux'
+        shell: pwsh
+        run: |
+          ./scripts/package.ps1 -Browser Firefox
+          $version = (Get-Content manifest.json -Raw | ConvertFrom-Json).version
+          $source = Join-Path $env:RUNNER_TEMP "catan-firefox"
+          Expand-Archive -LiteralPath "dist/catan-bga-analyzer-firefox-v$version.zip" -DestinationPath $source
+          # Desktop 140 is supported. The linter also checks Android even when
+          # it is not a target: https://github.com/mozilla/web-ext/issues/3561
+          npx --yes web-ext@10.9.0 lint --source-dir $source
