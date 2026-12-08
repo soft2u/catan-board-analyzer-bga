@@ -1,4 +1,4 @@
-# Reviewer instructions — Catan BGA Analyzer 0.2.2
+# Reviewer instructions — Catan BGA Analyzer 0.2.3
 
 ## Purpose
 
@@ -17,7 +17,8 @@ The link's provenance is verified, but its full interactive access and a fresh
 extension import must still be checked in a normal BGA browser session before
 submission. Use a current permitted replay if that tutorial no longer loads.
 
-1. Install the uploaded 0.2.2 package and refresh any BGA tab already open.
+1. Install the uploaded 0.2.3 package for the browser under review and refresh
+   any BGA tab already open.
 2. Open a permitted BGA Classic Catan tutorial, practice board, or replay with
    the standard 19 land tiles. Wait for the board to finish loading.
 3. Open the extension popup. Read the pre-Send notice about the data sent,
@@ -58,7 +59,7 @@ account. Do not test strategic assistance in a game where it is prohibited.
 
 On an unrelated page the popup should report that a BGA page is needed. If a
 BGA page has no loaded Catan board, extraction should show an error rather
-than silently sending unrelated content. Reload a BGA page if Chrome reports
+than silently sending unrelated content. Reload a BGA page if the browser reports
 that no content-script receiver is available after extension installation.
 
 ## Publisher must complete before submission
@@ -72,4 +73,6 @@ that no content-script receiver is available after extension installation.
 
 Replace this final section with the verified access details before submitting.
 The dashboard supports private test instructions where access is needed.
-[Submission instructions](https://developer.chrome.com/docs/webstore/publish).
+See the [Firefox guide](firefox/README.md), [Edge guide](edge/README.md), or
+[Chrome submission instructions](https://developer.chrome.com/docs/webstore/publish)
+for the corresponding submission workflow.

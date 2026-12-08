@@ -1,9 +1,9 @@
 # Microsoft Edge — build, test, and submit
 
-Target: **Catan BGA Analyzer 0.2.2** for Microsoft Edge. Complete the
+Target: **Catan BGA Analyzer 0.2.3** for Microsoft Edge. Complete the
 [Firefox preparation](../firefox/README.md) first, then use this guide for
-the separate Edge listing. These instructions do not record a completed
-Edge browser test, submission, or store approval.
+the separate Edge listing. The publisher has confirmed that the Edge build
+works. Store submission and approval remain separate steps.
 
 ## 1. Build the Edge ZIP
 
@@ -11,7 +11,7 @@ From the repository root on Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser Edge
-Expand-Archive -LiteralPath .\dist\catan-bga-analyzer-edge-v0.2.2.zip -DestinationPath .\dist\edge-test -Force
+Expand-Archive -LiteralPath .\dist\catan-bga-analyzer-edge-v0.2.3.zip -DestinationPath .\dist\edge-test -Force
 ```
 
 With PowerShell 7 on macOS or Linux:
@@ -20,7 +20,7 @@ With PowerShell 7 on macOS or Linux:
 pwsh -File ./scripts/package.ps1 -Browser Edge
 ```
 
-The upload file is **`dist/catan-bga-analyzer-edge-v0.2.2.zip`**. It contains
+The upload file is **`dist/catan-bga-analyzer-edge-v0.2.3.zip`**. It contains
 the shared Chromium runtime and service worker, with `manifest.json` at its
 root. The packager removes a Chrome `update_url` if one is present. It does
 not include Firefox-only manifest settings.

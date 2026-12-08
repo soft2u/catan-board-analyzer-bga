@@ -109,7 +109,7 @@ Build the Firefox package from the repository root:
 powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser Firefox
 ```
 
-Extract `dist/catan-bga-analyzer-firefox-v0.2.2.zip` into a separate folder.
+Extract `dist/catan-bga-analyzer-firefox-v0.2.3.zip` into a separate folder.
 In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, choose
 **Load Temporary Add-on**, and select that folder's `manifest.json`. Refresh
 open BGA tabs. Load the generated Firefox manifest; the repository root
@@ -123,7 +123,7 @@ testing and AMO submission, and Mozilla's
 ### Microsoft Edge
 
 Build with `-Browser Edge`, then extract
-`dist/catan-bga-analyzer-edge-v0.2.2.zip`. Open `edge://extensions/`, enable
+`dist/catan-bga-analyzer-edge-v0.2.3.zip`. Open `edge://extensions/`, enable
 **Developer mode**, choose **Load unpacked**, and select the extracted folder
 containing `manifest.json`. Refresh open BGA tabs.
 
@@ -338,8 +338,9 @@ player IDs, replay archive numbers, or timestamps.
 
 ## Publishing a release
 
-Version **0.2.2** includes the shared listing and Chrome preparation materials
-in [store/](store/), plus guides for the additional browsers:
+Version **0.2.3** adds Firefox and Edge packaging and submission guides.
+The shared listing and Chrome preparation materials in [store/](store/)
+were introduced in **0.2.2** and remain available:
 
 - [Firefox: test and publish on AMO](store/firefox/README.md)
 - [Edge: test and publish through Partner Center](store/edge/README.md)
@@ -349,17 +350,18 @@ in [store/](store/), plus guides for the additional browsers:
 - [Submission checklist](store/submission-checklist.md)
 
 Use the matching browser guide to verify the exact ZIP, current privacy URL,
-screenshots, publisher details, and behavior before submitting. The existing
-Chrome preparation checklist records its own version-specific work; it does
-not establish Firefox or Edge testing or approval. This project does not claim
-approval or affiliation from BGA.
+screenshots, publisher details, and behavior before submitting. The Chrome
+preparation checklist records its own version-specific work. The publisher
+has also confirmed that the Firefox and Edge builds work; store approval is
+managed separately for each browser. This project does not claim approval or
+affiliation from BGA.
 
 1. Update `version` in `manifest.json`.
 2. Add the release notes to [CHANGELOG.md](CHANGELOG.md).
 3. Run all validation commands.
 4. Build the browser ZIPs with `scripts/package.ps1 -Browser All`.
 5. Inspect and load each browser's package for a final test in that browser.
-6. Create a signed Git tag such as `v0.2.2`.
+6. Create a signed Git tag such as `v0.2.3`.
 7. Create a GitHub Release and attach the generated ZIPs.
 
 Building a ZIP does not submit it to a store or sign the Firefox add-on.
