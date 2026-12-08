@@ -4,6 +4,24 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-09
+
+### Added
+
+- Firefox desktop packaging for version 0.2.3, using an event background
+  script, a stable add-on ID, and a Firefox 140 minimum for built-in data consent.
+- Firefox declarations for transmitted website content and source-table
+  browsing information, matching the existing explicit board-import action.
+- Separate Firefox and Edge ZIP targets via `scripts/package.ps1 -Browser`,
+  plus an `All` target. The default Chrome package name is preserved.
+- Firefox and Edge installation and store submission guides. All three builds
+  share the existing JavaScript and keep the same API and host permissions.
+
+### Validation
+
+- The publisher confirmed that the Firefox and Edge builds work in their
+  browsers before preparing this release.
+
 ## [0.2.2] - 2026-11-11
 
 ### Added

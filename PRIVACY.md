@@ -1,6 +1,6 @@
 # Privacy Notice for Catan BGA Analyzer
 
-Last updated: 2026-11-11 · Extension version: 0.2.2
+Last updated: 2026-11-11 · Applies to extension versions 0.2.2 and 0.2.3
 
 Catan BGA Analyzer is an unofficial browser extension for importing a Classic
 Catan board from Board Game Arena into [catan.soft2u.ro](https://catan.soft2u.ro).
