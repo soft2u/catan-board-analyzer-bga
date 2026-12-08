@@ -36,18 +36,20 @@ jobs:
   package:
     strategy:
       matrix:
-        include:
-          - os: ubuntu-latest
-            shell: pwsh
-          - os: windows-latest
-            shell: powershell
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Test browser packages
-        shell: ${{ matrix.shell }}
+      - name: Test browser packages with PowerShell 7
+        if: runner.os == 'Linux'
+        shell: pwsh
+        run: ./scripts/package.test.ps1
+
+      - name: Test browser packages with Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
         run: ./scripts/package.test.ps1
 
       - name: Set up Node.js for Firefox validation
