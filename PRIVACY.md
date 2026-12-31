@@ -1,6 +1,6 @@
 # Privacy Notice for Catan BGA Analyzer
 
-Last updated: 2026-11-11 · Applies to extension versions 0.2.2 and 0.2.3
+Last updated: 2026-12-31 · Applies to extension versions 0.2.2 through 0.2.4
 
 Catan BGA Analyzer is an unofficial browser extension for importing a Classic
 Catan board from Board Game Arena into [catan.soft2u.ro](https://catan.soft2u.ro).
@@ -32,7 +32,7 @@ URL is inspected only for page detection and source-table identification.
 ## Your action and consent
 
 The popup and floating control explain the transfer and public board storage
-before the Send button. In version 0.2.2, choosing Send also gives specific
+before the Send button. Starting in 0.2.2, choosing Send also gives specific
 consent for service administrators to inspect the submitted board and table
 ID for import support and diagnostics. You can decline by not sending.
 
@@ -40,6 +40,14 @@ The board is saved as a public, shareable analysis page. Anyone with its link
 can view it; do not submit a board you want kept private. This notice does not
 retroactively treat submissions from earlier extension versions as having
 given the version 0.2.2 inspection consent.
+
+## Toolbar shortcuts in 0.2.4
+
+The popup checks the active tab locally to offer the appropriate action. It
+does not request board data until you choose Send. The shortcuts to the web
+tools, Google Play and Board Game Arena open ordinary links without a board
+or table ID. The QR image is packaged locally and contains only the Google
+Play listing URL. Displaying it does not contact an external service.
 
 ## Transmission and service storage
 

@@ -1,13 +1,13 @@
-# Submission checklist — version 0.2.2
+# Submission checklist — version 0.2.4
 
-Prepared 2026-11-12. This checklist does not submit or publish the extension.
+Prepared 2026-12-31. This checklist does not submit or publish the extension.
 Mark items only after checking the final files and the owner's dashboard.
 
 ## Package and behavior
 
-- [x] Manifest version is `0.2.2`; name and short description match the listing.
-- [x] Run syntax checks and `node --test background.test.js content.test.js import.test.js` (20 tests pass).
-- [x] Build `dist/catan-bga-analyzer-v0.2.2.zip` with `scripts/package.ps1`.
+- [x] Manifest version is `0.2.4`; name and short description match the listing.
+- [x] Run syntax checks and `node --test background.test.js content.test.js import.test.js` (23 tests pass).
+- [x] Build `dist/catan-bga-analyzer-v0.2.4.zip` with `scripts/package.ps1`.
 - [x] Inspect the ZIP: `manifest.json` is at its root, runtime files and icons
   are present, and tests, screenshots, credentials, and development files are excluded.
 - [ ] Load the extracted ZIP in Chrome and verify popup and floating-control imports.
@@ -45,7 +45,7 @@ original promotional artwork.
 
 - [ ] Paste the reviewed English copy from `listing-en.md`; choose the matching
   category actually offered in the dashboard.
-- [ ] Publish the version 0.2.2 privacy notice at a stable public URL; verify
+- [ ] Publish the version 0.2.4 privacy notice at a stable public URL; verify
   the unauthenticated URL and policy links from the listing and extension.
 - [ ] Apply the reviewed permission explanations and data-category decisions
   from `privacy-declarations.md`; do not claim zero collection.
@@ -71,12 +71,16 @@ The publisher must provide or confirm these fields; do not invent them:
 
 ## Submit and follow review
 
+Update [Catan BGA Analyzer](https://chromewebstore.google.com/detail/catan-bga-analyzer/nnobmfjncboogmcfpppnhjceomifgafl)
+in the existing Soft2U dashboard entry. Replace the first screenshot with
+`store/assets/screenshot-01.png` to show the redesigned toolbar.
+
 - [ ] Upload the ZIP, then complete listing, privacy, distribution, and test instructions.
 - [ ] Inspect the draft listing and all images at the dashboard's preview sizes.
 - [ ] Choose whether publication should follow approval automatically or await
   a manual action. Submit only when the owner intends this step.
 - [ ] Monitor reviewer messages and resolve concrete requests. Record the final
-  item ID and public listing URL only after the dashboard supplies them.
+  version and its public listing URL once Google publishes it.
 
 Review and publication are Google's decisions; no approval date or acceptance
 is guaranteed. See [prepare the package](https://developer.chrome.com/docs/webstore/prepare),

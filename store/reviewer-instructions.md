@@ -1,4 +1,4 @@
-# Reviewer instructions — Catan BGA Analyzer 0.2.3
+# Reviewer instructions — Catan BGA Analyzer 0.2.4
 
 ## Purpose
 
@@ -17,7 +17,7 @@ The link's provenance is verified, but its full interactive access and a fresh
 extension import must still be checked in a normal BGA browser session before
 submission. Use a current permitted replay if that tutorial no longer loads.
 
-1. Install the uploaded 0.2.3 package for the browser under review and refresh
+1. Install the uploaded 0.2.4 package for the browser under review and refresh
    any BGA tab already open.
 2. Open a permitted BGA Classic Catan tutorial, practice board, or replay with
    the standard 19 land tiles. Wait for the board to finish loading.

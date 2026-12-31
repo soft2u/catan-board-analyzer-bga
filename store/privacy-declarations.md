@@ -1,4 +1,4 @@
-# Privacy tab — version 0.2.2
+# Privacy tab — version 0.2.4
 
 Copy the applicable text into the current Chrome Web Store dashboard. The
 publisher must verify these declarations against the uploaded package and
@@ -53,7 +53,7 @@ providers and actual operational practices before certifying the dashboard's
 data-use statements. A statement in documentation is not a substitute for
 matching controls. [Privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy).
 
-Version 0.2.2 gives both entry points an explicit pre-Send notice: the service
+Since version 0.2.2, the extension gives both entry points an explicit pre-Send notice: the service
 saves a public board, and Send consents to administrators inspecting this
 submitted board and table ID for import support and diagnostics. Verify that
 both controls work this way in the exact ZIP. Consent must remain specific;

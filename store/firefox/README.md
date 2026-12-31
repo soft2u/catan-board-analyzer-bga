@@ -1,8 +1,8 @@
 # Firefox — build, test, and submit
 
-Target: **Catan BGA Analyzer 0.2.3**, Firefox **desktop 140 or newer**.
+Target: **Catan BGA Analyzer 0.2.4**, Firefox **desktop 140 or newer**.
 This guide prepares the first Firefox listing from the shared Chrome source.
-The publisher has confirmed that the Firefox build works. AMO submission
+Test the new build in Firefox before submission. AMO submission
 and approval remain separate steps.
 
 ## 1. Build the Firefox ZIP
@@ -11,7 +11,7 @@ From the repository root on Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser Firefox
-Expand-Archive -LiteralPath .\dist\catan-bga-analyzer-firefox-v0.2.3.zip -DestinationPath .\dist\firefox-test -Force
+Expand-Archive -LiteralPath .\dist\catan-bga-analyzer-firefox-v0.2.4.zip -DestinationPath .\dist\firefox-test -Force
 ```
 
 With PowerShell 7 on macOS or Linux, the equivalent build command is:
@@ -20,7 +20,7 @@ With PowerShell 7 on macOS or Linux, the equivalent build command is:
 pwsh -File ./scripts/package.ps1 -Browser Firefox
 ```
 
-Upload **`dist/catan-bga-analyzer-firefox-v0.2.3.zip`** as the extension
+Upload **`dist/catan-bga-analyzer-firefox-v0.2.4.zip`** as the extension
 package. `manifest.json` is at the ZIP root. The package excludes the tests,
 documentation, and store artwork.
 
@@ -132,7 +132,7 @@ the source/build question. A matching source archive can be produced from the
 committed version with:
 
 ```powershell
-git archive --format=zip --output=dist/catan-bga-analyzer-firefox-source-v0.2.3.zip HEAD
+git archive --format=zip --output=dist/catan-bga-analyzer-firefox-source-v0.2.4.zip HEAD
 ```
 
 Use a commit containing the exact source used for the uploaded Firefox ZIP.

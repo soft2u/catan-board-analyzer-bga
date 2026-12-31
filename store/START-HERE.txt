@@ -1,10 +1,13 @@
-CATAN BGA ANALYZER — CHROME WEB STORE KIT v0.2.2
+CATAN BGA ANALYZER — CHROME WEB STORE KIT v0.2.4
 
 Open store/index.html (or index.html when already inside the store folder).
 It has image previews, copy buttons, upload links, and the remaining checklist.
 
+Update the existing Chrome Web Store item nnobmfjncboogmcfpppnhjceomifgafl.
+Replace the first screenshot with store/assets/screenshot-01.png.
+
 UPLOAD AS THE EXTENSION PACKAGE:
-dist/catan-bga-analyzer-v0.2.2.zip
+dist/catan-bga-analyzer-v0.2.4.zip
 
 Do not upload the entire preparation-kit ZIP in the package field.
 
@@ -27,7 +30,7 @@ The extension reads board data already loaded in BGA's page, with visible
 board elements as a fallback. It does not change the BGA board/game state or
 make moves. It adds its own floating analysis control to the page.
 
-Completed: 20 automated tests, JavaScript/manifest checks, 11-file runtime ZIP
+Completed: 23 automated tests, JavaScript/manifest checks, 14-file runtime ZIP
 audit, icon dimensions, and visual checks of all store images.
 
 Before submitting: complete the developer account and required declarations;
