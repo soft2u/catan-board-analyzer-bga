@@ -1,6 +1,6 @@
 # Chrome Web Store listing — English
 
-Submission copy for version **0.2.2**. These materials do not indicate that a
+Submission copy for version **0.2.4**. These materials do not indicate that a
 store item is published or approved.
 
 ## Name
@@ -61,7 +61,7 @@ Arena, Catan GmbH, or CATAN Studio.
 | Field | Proposed value |
 | --- | --- |
 | Language | English |
-| Category | Entertainment, if offered in the current dashboard; choose the closest game-analysis category actually available. |
+| Category | Games, matching the existing Chrome listing. |
 | Website | `https://github.com/soft2u/catan-board-analyzer-bga` |
 | Support | `https://github.com/soft2u/catan-board-analyzer-bga/issues` |
 | Privacy policy | `https://github.com/soft2u/catan-board-analyzer-bga/blob/main/PRIVACY.md` — verify the public default branch and publish this version before submitting. |

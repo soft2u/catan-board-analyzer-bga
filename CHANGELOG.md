@@ -4,6 +4,21 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-31
+
+### Changed
+
+- The toolbar popup now shows the shared board fields as icons, with a shorter
+  public-storage and consent notice, original terrain artwork and dark mode.
+- On other sites, the popup offers to open Catan on Board Game Arena.
+- The toolbar checks the active BGA tab again before sending, prevents duplicate
+  clicks during import and lets you retry after an error.
+
+### Added
+
+- Direct links to the web tools and the Android app, plus a local QR code for
+  Google Play. No new permissions or changes to the board import payload.
+
 ## [0.2.3] - 2026-12-09
 
 ### Added

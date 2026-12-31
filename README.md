@@ -109,7 +109,7 @@ Build the Firefox package from the repository root:
 powershell -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Browser Firefox
 ```
 
-Extract `dist/catan-bga-analyzer-firefox-v0.2.3.zip` into a separate folder.
+Extract `dist/catan-bga-analyzer-firefox-v0.2.4.zip` into a separate folder.
 In Firefox 140 or newer, open `about:debugging#/runtime/this-firefox`, choose
 **Load Temporary Add-on**, and select that folder's `manifest.json`. Refresh
 open BGA tabs. Load the generated Firefox manifest; the repository root
@@ -123,7 +123,7 @@ testing and AMO submission, and Mozilla's
 ### Microsoft Edge
 
 Build with `-Browser Edge`, then extract
-`dist/catan-bga-analyzer-edge-v0.2.3.zip`. Open `edge://extensions/`, enable
+`dist/catan-bga-analyzer-edge-v0.2.4.zip`. Open `edge://extensions/`, enable
 **Developer mode**, choose **Load unpacked**, and select the extracted folder
 containing `manifest.json`. Refresh open BGA tabs.
 
@@ -164,6 +164,19 @@ BGA board or game state.
 
 The imported analytics board is shown in BGA orientation so its positions are
 easier to compare with the source board, while number tokens remain readable.
+
+### Toolbar shortcuts
+
+The popup checks the active tab locally. On a BGA tab, it shows the data
+you can send and waits for **Send board for analysis**. On other sites it
+offers **Open Catan on BGA**. If you already have a board open but see this
+prompt, check that the extension has site access and refresh the BGA tab.
+
+Use **[catan.soft2u.ro](https://catan.soft2u.ro/)** for the web tools or
+**[Android app](https://play.google.com/store/apps/details?id=ro.soft2u.hexsettler)**
+for the Google Play listing. The QR button shows the same Play link for
+scanning on a phone. Opening the popup or QR code sends no board data.
+Neither shortcut includes a board or table ID.
 
 ## Permissions
 
@@ -287,7 +300,7 @@ unchanged. Extract the browser's ZIP to test exactly what will be submitted.
 | `manifests/firefox.json` | Firefox manifest overrides applied during packaging. |
 | `background.js` | Cross-frame MAIN-world extraction and tab creation. |
 | `content.js` | UI, normalization, payload minimization, and messaging. |
-| `popup.html`, `popup.js` | Toolbar popup and user-triggered analysis. |
+| `popup.html`, `popup.css`, `popup.js` | Toolbar popup, shortcuts, and user-triggered analysis. |
 | `import.html`, `import.js` | Credential-free HTTPS POST handoff. |
 | `*.test.js` | Focused extraction, minimization, and handoff tests. |
 | `scripts/package.ps1` | Chrome, Firefox, and Edge release ZIP builder. |
@@ -338,7 +351,10 @@ player IDs, replay archive numbers, or timestamps.
 
 ## Publishing a release
 
-Version **0.2.3** adds Firefox and Edge packaging and submission guides.
+Version **0.2.4** updates the toolbar popup and companion links.
+Use the [existing Chrome Web Store item](https://chromewebstore.google.com/detail/catan-bga-analyzer/nnobmfjncboogmcfpppnhjceomifgafl)
+when publishing a Chrome update. Firefox and Edge packaging and submission
+guides were added in **0.2.3**.
 The shared listing and Chrome preparation materials in [store/](store/)
 were introduced in **0.2.2** and remain available:
 
@@ -351,9 +367,8 @@ were introduced in **0.2.2** and remain available:
 
 Use the matching browser guide to verify the exact ZIP, current privacy URL,
 screenshots, publisher details, and behavior before submitting. The Chrome
-preparation checklist records its own version-specific work. The publisher
-has also confirmed that the Firefox and Edge builds work; store approval is
-managed separately for each browser. This project does not claim approval or
+preparation checklist records its own version-specific work. Store approval
+is managed separately for each browser. This project does not claim approval or
 affiliation from BGA.
 
 1. Update `version` in `manifest.json`.
@@ -361,7 +376,7 @@ affiliation from BGA.
 3. Run all validation commands.
 4. Build the browser ZIPs with `scripts/package.ps1 -Browser All`.
 5. Inspect and load each browser's package for a final test in that browser.
-6. Create a signed Git tag such as `v0.2.3`.
+6. Create a signed Git tag such as `v0.2.4`.
 7. Create a GitHub Release and attach the generated ZIPs.
 
 Building a ZIP does not submit it to a store or sign the Firefox add-on.

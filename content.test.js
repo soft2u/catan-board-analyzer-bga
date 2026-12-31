@@ -85,22 +85,42 @@ test("floating action sends only board fields and normalized table ID after a cl
   ]);
 });
 
-test("popup click reaches the same content payload builder and preserves a 20-digit table ID", async () => {
-  const content = loadContent(rawBoard("99999999999999999999"));
-  const nodes = { analyzeBtn: element(), status: element() };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "popup.js"), "utf8"), {
+async function loadPopup({ getTab, sendMessage }) {
+  const nodes = {
+    analyzeBtn: { ...element(), disabled: true, setAttribute() {}, removeAttribute() {} },
+    actionText: element(),
+    status: element(),
+    importBoard: element(),
+    start: { ...element(), hidden: true },
+    showQr: element(),
+  };
+  const runtime = {};
+  await vm.runInNewContext(fs.readFileSync(path.join(__dirname, "popup.js"), "utf8"), {
+    URL,
     document: { getElementById(id) { return nodes[id]; } },
     chrome: {
-      runtime: {},
+      runtime,
       tabs: {
-        query: async () => [{ id: 42, url: "https://boardgamearena.com/catan?table=99999999999999999999" }],
+        query: async () => [getTab()],
         sendMessage(tabId, message, callback) {
-          assert.equal(tabId, 42);
-          content.sendMessage(message).then(callback);
+          sendMessage(tabId, message, callback, runtime);
         },
       },
     },
   }, { filename: "popup.js" });
+  return nodes;
+}
+
+test("popup sends only on click and preserves a 20-digit table ID through the content script", async () => {
+  const content = loadContent(rawBoard("99999999999999999999"));
+  const nodes = await loadPopup({
+    getTab: () => ({ id: 42, url: "https://boardgamearena.com/catan?table=99999999999999999999" }),
+    sendMessage(tabId, message, callback) {
+      assert.equal(tabId, 42);
+      content.sendMessage(message).then(callback);
+    },
+  });
+  assert.equal(nodes.analyzeBtn.disabled, false);
   assert.deepEqual(content.messages, []);
   await nodes.analyzeBtn.listeners.click();
   assert.equal(nodes.status.textContent, "Analytics opened.");
@@ -109,21 +129,80 @@ test("popup click reaches the same content payload builder and preserves a 20-di
   });
 });
 
-test("both entry points disclose public storage and scoped administrator access before the send action", () => {
+test("popup offers the BGA starting page outside permitted tabs without messaging them", async () => {
+  for (const url of [
+    undefined, "about:blank", "https://catan.soft2u.ro/",
+    "https://example.org/?game=boardgamearena.com", "https://notboardgamearena.com/",
+    "https://boardgamearena.com.example.org/", "http://boardgamearena.com/catan",
+  ]) {
+    const nodes = await loadPopup({
+      getTab: () => ({ id: 42, url }),
+      sendMessage: () => assert.fail("unexpected board request"),
+    });
+    assert.equal(nodes.start.hidden, false, url);
+    assert.equal(nodes.importBoard.hidden, true, url);
+    assert.equal(nodes.analyzeBtn.disabled, true, url);
+  }
+});
+
+test("popup refuses to import after switching to a different BGA tab", async () => {
+  let tabId = 42;
+  let sends = 0;
+  const nodes = await loadPopup({
+    getTab: () => ({ id: tabId, url: "https://en.boardgamearena.com/tutorial?game=catan" }),
+    sendMessage: () => { sends += 1; },
+  });
+  tabId = 43;
+  await nodes.analyzeBtn.listeners.click();
+  assert.equal(sends, 0);
+  assert.match(nodes.status.textContent, /tab changed/);
+});
+
+test("popup prevents duplicate sends while waiting and lets the user retry a failed request", async () => {
+  const requests = [];
+  const nodes = await loadPopup({
+    getTab: () => ({ id: 3, url: "https://en.boardgamearena.com/archive/replay" }),
+    sendMessage(tabId, message, callback, runtime) {
+      requests.push([tabId, message.type]);
+      if (requests.length === 1) {
+        runtime.lastError = { message: "No receiver" };
+        callback();
+        delete runtime.lastError;
+      } else {
+        callback({ ok: false, error: "No Catan board found." });
+      }
+    },
+  });
+  const click = nodes.analyzeBtn.listeners.click;
+  const first = click();
+  assert.equal(nodes.analyzeBtn.disabled, true);
+  await Promise.all([first, click()]);
+  assert.deepEqual(requests, [[3, "ANALYZE_CURRENT_BOARD"]]);
+  assert.match(nodes.status.textContent, /Refresh the BGA page/);
+  assert.equal(nodes.analyzeBtn.disabled, false);
+  await click();
+  assert.equal(requests.length, 2);
+  assert.equal(nodes.status.textContent, "No Catan board found.");
+});
+
+test("both entry points disclose public storage and scoped administrator access before Send", () => {
   const content = loadContent(rawBoard("123"));
   const button = content.document.getElementById("soft2u-catan-analyze-btn");
   const siblings = button.parentElement.children;
   const floatingNotice = siblings.slice(0, siblings.indexOf(button)).map((node) => node.textContent || "").join(" ");
   const popupHtml = fs.readFileSync(path.join(__dirname, "popup.html"), "utf8");
-  const popupNotice = popupHtml.slice(0, popupHtml.indexOf('<button id="analyzeBtn"'));
+  const buttonAt = popupHtml.search(/<button\b[^>]*\bid="analyzeBtn"/);
+  assert.ok(buttonAt > 0);
+  const popupNotice = popupHtml.slice(0, buttonAt).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
   for (const notice of [floatingNotice, popupNotice]) {
-    const normalized = notice.replace(/\s+/g, " ");
-    assert.match(normalized, /BGA table ID when available/);
-    assert.match(normalized, /catan\.soft2u\.ro.*saves a public, shareable board/);
-    assert.match(normalized, /By choosing Send, you consent to service administrators inspecting this submitted board and table ID for import support and diagnostics/);
-    assert.match(normalized, /without changing the game state or making moves/);
+    assert.match(notice, /tiles.*numbers.*harbors.*BGA table ID/i);
+    assert.match(notice, /public.*catan\.soft2u\.ro|catan\.soft2u\.ro.*public/);
+    assert.match(notice, /send.*admin.*(inspect|review).*board.*table ID.*import support and diagnostics/i);
   }
+  assert.match(floatingNotice, /without changing the game state or making moves/);
+  assert.match(popupNotice, /table ID \(if any\)/);
+  assert.match(popupHtml, /Use only where analysis is allowed/);
   assert.deepEqual(content.messages, []);
 });
 
