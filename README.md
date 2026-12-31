@@ -165,6 +165,19 @@ BGA board or game state.
 The imported analytics board is shown in BGA orientation so its positions are
 easier to compare with the source board, while number tokens remain readable.
 
+### Toolbar shortcuts
+
+The popup checks the active tab locally. On a BGA tab, it shows the data
+you can send and waits for **Send board for analysis**. On other sites it
+offers **Open Catan on BGA**. If you already have a board open but see this
+prompt, check that the extension has site access and refresh the BGA tab.
+
+Use **[catan.soft2u.ro](https://catan.soft2u.ro/)** for the web tools or
+**[Android app](https://play.google.com/store/apps/details?id=ro.soft2u.hexsettler)**
+for the Google Play listing. The QR button shows the same Play link for
+scanning on a phone. Opening the popup or QR code sends no board data.
+Neither shortcut includes a board or table ID.
+
 ## Permissions
 
 | Permission | Why it is needed |
@@ -287,7 +300,7 @@ unchanged. Extract the browser's ZIP to test exactly what will be submitted.
 | `manifests/firefox.json` | Firefox manifest overrides applied during packaging. |
 | `background.js` | Cross-frame MAIN-world extraction and tab creation. |
 | `content.js` | UI, normalization, payload minimization, and messaging. |
-| `popup.html`, `popup.js` | Toolbar popup and user-triggered analysis. |
+| `popup.html`, `popup.css`, `popup.js` | Toolbar popup, shortcuts, and user-triggered analysis. |
 | `import.html`, `import.js` | Credential-free HTTPS POST handoff. |
 | `*.test.js` | Focused extraction, minimization, and handoff tests. |
 | `scripts/package.ps1` | Chrome, Firefox, and Edge release ZIP builder. |

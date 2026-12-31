@@ -57,10 +57,13 @@ account. Do not test strategic assistance in a game where it is prohibited.
 
 ## Negative checks
 
-On an unrelated page the popup should report that a BGA page is needed. If a
-BGA page has no loaded Catan board, extraction should show an error rather
-than silently sending unrelated content. Reload a BGA page if the browser reports
-that no content-script receiver is available after extension installation.
+On an unrelated page the popup should offer **Open Catan on BGA**. Its web
+and Android links open the website and Google Play in new tabs. The QR
+button displays a bundled image of the same Play link. None of these actions
+starts a board import. If a BGA page has no loaded Catan board, extraction
+should show an error rather than silently sending unrelated content. Reload
+a BGA page if the browser reports that no content-script receiver is available
+after extension installation.
 
 ## Publisher must complete before submission
 

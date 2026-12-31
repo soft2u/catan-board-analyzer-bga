@@ -9,6 +9,9 @@ $runtimeFiles = @(
     "background.js",
     "content.js",
     "popup.html",
+    "popup.css",
+    "icons/island.svg",
+    "icons/android-qr.svg",
     "popup.js",
     "import.html",
     "import.js",
@@ -64,7 +67,7 @@ function Assert-Package {
     param([string]$ArchivePath, [string]$TargetBrowser)
     Assert-True (Test-Path -LiteralPath $ArchivePath -PathType Leaf) "Missing $TargetBrowser archive"
     $files = Read-Package $ArchivePath
-    Assert-True ($files.Count -eq 11) "$TargetBrowser must contain exactly 11 runtime files"
+    Assert-True ($files.Count -eq $runtimeFiles.Count) "$TargetBrowser has an unexpected runtime file count"
     Assert-True ((@($files.Keys | Sort-Object) -join "`n") -ceq (@($runtimeFiles | Sort-Object) -join "`n")) "$TargetBrowser archive file list differs from the runtime allowlist"
 
     foreach ($relativePath in $runtimeFiles) {
